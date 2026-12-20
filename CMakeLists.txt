@@ -91,6 +91,11 @@ include(${CU_BASE_DIR}/ProjectMacros.cmake)
 # Include common properties overrides
 include(${CU_BASE_DIR}/ProjectProperties.cmake)
 
+# Set minimum OSX/iOS version before configuring third-party subprojects.
+# This keeps their CMake try-compile checks compatible with the minimum
+# deployment target supported by the current Xcode SDK.
+cu_setup_apple_minimum_versions(MACOS 12 IOS 14)
+
 # Override avdecc options
 set(BUILD_AVDECC_EXAMPLES OFF CACHE BOOL "Build examples." FORCE)
 set(BUILD_AVDECC_TESTS OFF CACHE BOOL "Build unit tests." FORCE)
@@ -166,9 +171,6 @@ find_package(Qt${QT_MAJOR_VERSION} COMPONENTS Widgets;Network;Sql REQUIRED)
 
 # Setup variables related to the project version
 cu_setup_project_version_variables(${HIVE_VERSION})
-
-# Set minimum OSX/iOS version
-cu_setup_apple_minimum_versions(MACOS 12 IOS 14)
 
 ############ Define some variables
 
