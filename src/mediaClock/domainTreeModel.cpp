@@ -1491,11 +1491,8 @@ void SampleRateDomainDelegate::paint(QPainter* painter, QStyleOptionViewItem con
 	if (treeItem->type() == AbstractTreeItem::Domain)
 	{
 		auto* domainTreeItem = static_cast<DomainTreeItem*>(treeItem);
-		if (option.state.testFlag(QStyle::State_Editing)) // not beeing set: QTBUG-68947
-		{
-			return;
-		}
-		if (_treeView->isPersistentEditorOpen(index)) // workaround for that bug, can be removed once fixed.
+		// QStyle::State_Editing is never set (QTBUG-68947) and is deprecated since Qt 6.11, so check for an open persistent editor instead
+		if (_treeView->isPersistentEditorOpen(index))
 		{
 			return;
 		}
