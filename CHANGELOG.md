@@ -67,6 +67,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Stream Input dynamic information still displaying the MSRP Failure Code and Bridge ID of a registration failure that is over (the connection matrix rightly no longer reporting it)
 - Discovered Entities column headers being truncated when the UI font is larger than the default, columns are now at least as wide as their header text
 - Missing taskbar icon on linux Wayland sessions, caused by the splashscreen being closed before the main window was shown (also reduces the startup time by about one second)
+- Compilation with Qt 6.11 and later, caused by the use of the deprecated `QStyle::State_Editing` flag
 
 ## [1.4.0] - 2025-12-19
 ### Added
